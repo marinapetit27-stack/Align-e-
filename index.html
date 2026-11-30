@@ -200,4 +200,26 @@ body:has(#home:not(.hidden)){position:fixed;inset:0;width:100%;touch-action:none
 #app #home #dailyMood.mood-collapsed .moods{margin:0;justify-content:center}
 #app #home #dailyMood.mood-collapsed .moods button:not(.active){display:none}
 #app #home #dailyMood.mood-collapsed .moods button.active{background:transparent;border-color:transparent;width:44px;height:44px;font-size:29px}
-</style></body></html>
+</style><style>
+/* Empêche le rebond aux limites sans bloquer le défilement des rubriques. */
+html,body{overscroll-behavior:none;}
+#app .awwheel,#app textarea{overscroll-behavior:contain;}
+</style><script>
+(function(){
+let x=0,y=0;
+document.addEventListener('touchstart',function(e){if(e.touches.length===1){x=e.touches[0].clientX;y=e.touches[0].clientY;}},{passive:true});
+document.addEventListener('touchmove',function(e){
+ if(e.touches.length!==1||!e.cancelable||document.querySelector('#home:not(.hidden)'))return;
+ const t=e.touches[0],dy=t.clientY-y,dx=t.clientX-x;x=t.clientX;y=t.clientY;
+ if(e.target.closest('input[type=range]')||Math.abs(dx)>Math.abs(dy)||!dy)return;
+ let el=e.target instanceof Element?e.target:e.target.parentElement;
+ for(;el&&el!==document.body&&el!==document.documentElement;el=el.parentElement){
+ const st=getComputedStyle(el);if(/auto|scroll/.test(st.overflowY)&&el.scrollHeight>el.clientHeight+1){
+ if(dy>0?el.scrollTop>1:el.scrollTop+el.clientHeight<el.scrollHeight-1)return;
+ e.preventDefault();return;
+ }}
+ const root=document.scrollingElement||document.documentElement;
+ if(dy>0?root.scrollTop<=1:root.scrollTop+root.clientHeight>=root.scrollHeight-1)e.preventDefault();
+},{passive:false});
+})();
+</script></body></html>
