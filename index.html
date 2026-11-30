@@ -179,4 +179,13 @@ body:has(#home:not(.hidden)){position:fixed;inset:0;width:100%;touch-action:none
 #app #home .rdv{flex:1.05 1 0;border-radius:16px}
 #app #home .rdv>div:nth-child(2)>div:nth-child(2){font-size:clamp(17px,4.8vw,23px)!important}
 #app #home:not(.hidden){padding-bottom:5px;gap:clamp(4px,.8dvh,8px)}
+</style><style>
+/* Accueil : palette validée et navigation jusqu'au bord inférieur. */
+#app #home .tile:nth-child(-n+2){background:#E4D2C3;border-color:#E4D2C3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;padding:5px 8px}
+#app #home .tile:nth-child(-n+2) svg{width:clamp(30px,10vw,46px);height:clamp(30px,10vw,46px);flex-shrink:0}
+#app #home .tile:nth-child(n+3) svg{width:36px;height:36px}
+#app #home .tile:nth-child(n+3){grid-template-columns:36px minmax(0,1fr)}
+#app:has(#home:not(.hidden)){padding-bottom:0!important}
+#app:has(#home:not(.hidden)) .nav{background:#493128;padding-bottom:calc(9px + env(safe-area-inset-bottom,0px));border-radius:0;}
+#app #home:not(.hidden){padding-bottom:clamp(4px,.8dvh,8px)}
 </style></body></html>
